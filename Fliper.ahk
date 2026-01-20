@@ -33,6 +33,7 @@ Translations["ru"] := Map(
     "autorun_label", "Запускать вместе с Windows",
     "save_btn", "Сохранить",
     "cancel_btn", "Отмена",
+    "close_btn", "Закрыть",
     "hotkey_error", "Пожалуйста, укажите горячую клавишу.",
     "hotkey_register_error", "Не удалось зарегистрировать горячую клавишу: ",
     "hotkey_used_error", "`n`nВозможно, она уже используется другим приложением.`n`n",
@@ -40,7 +41,10 @@ Translations["ru"] := Map(
     "about_title", "О программе ",
     "about_desc", "Конвертер раскладки ЙЦУКЕН ↔ QWERTY",
     "about_hotkey", "Горячая клавиша: ",
-    "about_usage", "Выделите текст и нажмите горячую клавишу`nдля преобразования раскладки.",
+    "about_usage", "Выделите текст и нажмите горячую клавишу для преобразования раскладки.",
+    "about_releases", "Скачать новую версию",
+    "about_help", "Справка",
+    "about_feedback", "Обратная связь",
     "lang_ru", "Русский",
     "lang_en", "English"
 )
@@ -56,6 +60,7 @@ Translations["en"] := Map(
     "autorun_label", "Start with Windows",
     "save_btn", "Save",
     "cancel_btn", "Cancel",
+    "close_btn", "Close",
     "hotkey_error", "Please specify a hotkey.",
     "hotkey_register_error", "Failed to register hotkey: ",
     "hotkey_used_error", "`n`nIt may already be in use by another application.`n`n",
@@ -63,7 +68,10 @@ Translations["en"] := Map(
     "about_title", "About ",
     "about_desc", "Layout converter ЙЦУКЕН ↔ QWERTY",
     "about_hotkey", "Hotkey: ",
-    "about_usage", "Select text and press the hotkey`nto convert the layout.",
+    "about_usage", "Select text and press the hotkey to convert the layout.",
+    "about_releases", "Download new version",
+    "about_help", "Help",
+    "about_feedback", "Feedback",
     "lang_ru", "Русский",
     "lang_en", "English"
 )
@@ -237,14 +245,51 @@ SetupTray() {
 }
 
 ShowAbout(*) {
-    MsgBox(
-        AppName . " v" . AppVersion . "`n`n" .
-        GetText("about_desc") . "`n`n" .
-        GetText("about_hotkey") . FormatHotkey(CurrentHotkey) . "`n`n" .
-        GetText("about_usage"),
-        GetText("about_title") . AppName,
-        "Iconi"
-    )
+    global AboutGui
+    
+    ; Закрыть предыдущее окно если открыто
+    if IsSet(AboutGui) && AboutGui {
+        try AboutGui.Destroy()
+    }
+    
+    AboutGui := Gui("+AlwaysOnTop", GetText("about_title") . AppName)
+    AboutGui.SetFont("s10")
+    
+    ; Заголовок с названием и версией
+    AboutGui.SetFont("s14 bold")
+    AboutGui.Add("Text", "Center w300", AppName . " v" . AppVersion)
+    
+    ; Описание
+    AboutGui.SetFont("s10 norm")
+    AboutGui.Add("Text", "Center w300 y+10", GetText("about_desc"))
+    
+    ; Горячая клавиша
+    AboutGui.Add("Text", "Center w300 y+15", GetText("about_hotkey") . FormatHotkey(CurrentHotkey))
+    
+    ; Инструкция
+    AboutGui.Add("Text", "Center w300 y+10", GetText("about_usage"))
+    
+    ; Разделитель
+    AboutGui.Add("Text", "w300 y+15 0x10")  ; SS_ETCHEDHORZ
+    
+    ; Ссылки
+    AboutGui.Add("Link", "Center w300 y+10", '<a href="https://github.com/beatlejute/Fliper/releases">' . GetText("about_releases") . '</a>')
+    AboutGui.Add("Link", "Center w300 y+5", '<a href="https://github.com/beatlejute/Fliper">' . GetText("about_help") . '</a>')
+    AboutGui.Add("Link", "Center w300 y+5", '<a href="https://github.com/beatlejute/Fliper/issues">' . GetText("about_feedback") . '</a>')
+    
+    ; Кнопка закрытия
+    AboutGui.Add("Button", "w100 y+20 Default", GetText("close_btn")).OnEvent("Click", CloseAboutGui)
+    
+    AboutGui.OnEvent("Close", CloseAboutGui)
+    AboutGui.Show()
+}
+
+CloseAboutGui(*) {
+    global AboutGui
+    if IsSet(AboutGui) && AboutGui {
+        try AboutGui.Destroy()
+        AboutGui := ""
+    }
 }
 
 ExitApp(*) {
