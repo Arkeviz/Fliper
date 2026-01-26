@@ -8,7 +8,7 @@ Persistent
 
 ; Глобальные переменные
 global AppName := "Fliper"
-global AppVersion := "1.1.0"
+global AppVersion := "1.1.1"
 global SettingsDir := A_AppData . "\Fliper"
 global SettingsFile := SettingsDir . "\settings.ini"
 global CurrentHotkey := "^Home"  ; Ctrl+Home по умолчанию
@@ -3200,8 +3200,40 @@ ConvertSelection(*) {
     ; Подождать завершения вставки
     Sleep(100)
     
+    ; Если больше 2 раскладок - восстановить выделение текста
+    if InstalledLayouts.Length > 2 {
+        textLen := StrLen(convertedText)
+        Send("+{Left " . textLen . "}")
+    }
+    
+    ; Переключить системную раскладку на целевую
+    SwitchToLayout(layoutInfo.targetCode)
+    
     ; Восстановить оригинальное содержимое буфера
     A_Clipboard := savedClipboard
+}
+
+; Переключить системную раскладку клавиатуры по коду языка
+SwitchToLayout(targetCode) {
+    global InstalledLayouts
+    
+    ; Найти HKL для целевой раскладки
+    targetHKL := 0
+    for layout in InstalledLayouts {
+        if layout.code = targetCode {
+            targetHKL := layout.hkl
+            break
+        }
+    }
+    
+    if targetHKL = 0
+        return
+    
+    ; Переключить раскладку для активного окна
+    hwnd := WinExist("A")
+    if hwnd {
+        PostMessage(0x50, 0, targetHKL, , "ahk_id " . hwnd)  ; WM_INPUTLANGCHANGEREQUEST
+    }
 }
 
 ; ============================================================
