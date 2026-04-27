@@ -8,11 +8,12 @@ Persistent
 
 ; Глобальные переменные
 global AppName := "Fliper"
-global AppVersion := "1.1.1"
+global AppVersion := "1.2.0"
 global SettingsDir := A_AppData . "\Fliper"
 global SettingsFile := SettingsDir . "\settings.ini"
-global CurrentHotkey := "^Home"  ; Ctrl+Home по умолчанию
-global CurrentLanguage := "en"   ; Язык интерфейса по умолчанию (English)
+global CurrentHotkey := "^Home"            ; Ctrl+Home по умолчанию
+global CurrentChangeCaseHotkey := "^+Home" ; Ctrl+Shift+Home по умолчанию
+global CurrentLanguage := "en"             ; Язык интерфейса по умолчанию (English)
 global SettingsGui := ""
 
 ; ============================================================
@@ -73,20 +74,20 @@ Translations["ru"] := Map(
     "settings", "Настройки",
     "about", "О программе",
     "exit", "Выход",
-    "hotkey_label", "Горячая клавиша:",
+    "hotkey_label", "Горячая клавиша смены раскладки:",
     "current_hotkey", "Текущий: ",
     "language_label", "Язык интерфейса:",
     "autorun_label", "Запускать вместе с Windows",
     "save_btn", "Сохранить",
     "cancel_btn", "Отмена",
     "close_btn", "Закрыть",
-    "hotkey_error", "Пожалуйста, укажите горячую клавишу.",
-    "hotkey_register_error", "Не удалось зарегистрировать горячую клавишу: ",
+    "hotkey_error", "Пожалуйста, укажите горячую клавишу смены раскладки.",
+    "hotkey_register_error", "Не удалось зарегистрировать горячую клавишу смены раскладки: ",
     "hotkey_used_error", "`n`nВозможно, она уже используется другим приложением.`n`n",
     "registry_error", "Ошибка записи в реестр:`n",
     "about_title", "О программе ",
     "about_desc", "Универсальный конвертер раскладок клавиатуры",
-    "about_hotkey", "Горячая клавиша: ",
+    "about_hotkey", "Горячая клавиша смены раскладки: ",
     "about_usage", "Выделите текст и нажмите горячую клавишу для преобразования раскладки.",
     "about_layouts", "Обнаруженные раскладки:",
     "about_no_layouts", "Поддерживаемые раскладки не обнаружены",
@@ -100,7 +101,11 @@ Translations["ru"] := Map(
     "category_arabic", "Арабский",
     "category_hebrew", "Иврит",
     "category_georgian", "Грузинский",
-    "about_supported_langs", "Поддерживается 40+ языков"
+    "about_supported_langs", "Поддерживается 40+ языков",
+    "change_case_hotkey_label", "Горячая клавиша смены регистра:",
+    "change_case_hotkey_error", "Пожалуйста, укажите горячую клавишу смены регистра.",
+    "change_case_hotkey_register_error", "Не удалось зарегистрировать горячую клавишу смены регистра: ",
+    "about_change_case_hotkey", "Горячая клавиша смены регистра: ",
 )
 
 ; Английские переводы
@@ -108,20 +113,20 @@ Translations["en"] := Map(
     "settings", "Settings",
     "about", "About",
     "exit", "Exit",
-    "hotkey_label", "Hotkey:",
+    "hotkey_label", "Hotkey (layout):",
     "current_hotkey", "Current: ",
     "language_label", "Interface language:",
     "autorun_label", "Start with Windows",
     "save_btn", "Save",
     "cancel_btn", "Cancel",
     "close_btn", "Close",
-    "hotkey_error", "Please specify a hotkey.",
-    "hotkey_register_error", "Failed to register hotkey: ",
+    "hotkey_error", "Please specify a hotkey for layout conversion.",
+    "hotkey_register_error", "Failed to register hotkey for layout conversion: ",
     "hotkey_used_error", "`n`nIt may already be in use by another application.`n`n",
     "registry_error", "Registry write error:`n",
     "about_title", "About ",
     "about_desc", "Universal keyboard layout converter",
-    "about_hotkey", "Hotkey: ",
+    "about_hotkey", "Hotkey (layout): ",
     "about_usage", "Select text and press the hotkey to convert the layout.",
     "about_layouts", "Detected layouts:",
     "about_no_layouts", "No supported layouts detected",
@@ -135,7 +140,11 @@ Translations["en"] := Map(
     "category_arabic", "Arabic",
     "category_hebrew", "Hebrew",
     "category_georgian", "Georgian",
-    "about_supported_langs", "30+ languages supported"
+    "about_supported_langs", "40+ languages supported",
+    "change_case_hotkey_label", "Hotkey (case):",
+    "change_case_hotkey_error", "Please specify a hotkey for case conversion.",
+    "change_case_hotkey_register_error", "Failed to register hotkey for case conversion: ",
+    "about_change_case_hotkey", "Hotkey (case): ",
 )
 
 ; Немецкие переводы
@@ -170,7 +179,11 @@ Translations["de"] := Map(
     "category_arabic", "Arabisch",
     "category_hebrew", "Hebräisch",
     "category_georgian", "Georgisch",
-    "about_supported_langs", "40+ Sprachen unterstützt"
+    "about_supported_langs", "40+ Sprachen unterstützt",
+    "change_case_hotkey_label", "Hotkey (Groß-/Kleinschreibung):",
+    "change_case_hotkey_error", "Bitte geben Sie einen Hotkey für die Groß-/Kleinschreibung an.",
+    "change_case_hotkey_register_error", "Hotkey für Groß-/Kleinschreibung konnte nicht registriert werden: ",
+    "about_change_case_hotkey", "Hotkey (Groß-/Kleinschreibung): "
 )
 
 ; Французские переводы
@@ -205,7 +218,11 @@ Translations["fr"] := Map(
     "category_arabic", "Arabe",
     "category_hebrew", "Hébreu",
     "category_georgian", "Géorgien",
-    "about_supported_langs", "40+ langues supportées"
+    "about_supported_langs", "40+ langues supportées",
+    "change_case_hotkey_label", "Raccourci (casse):",
+    "change_case_hotkey_error", "Veuillez spécifier un raccourci pour la conversion de casse.",
+    "change_case_hotkey_register_error", "Impossible d'enregistrer le raccourci pour la casse: ",
+    "about_change_case_hotkey", "Raccourci (casse): "
 )
 
 ; Испанские переводы
@@ -240,7 +257,11 @@ Translations["es"] := Map(
     "category_arabic", "Árabe",
     "category_hebrew", "Hebreo",
     "category_georgian", "Georgiano",
-    "about_supported_langs", "40+ idiomas soportados"
+    "about_supported_langs", "40+ idiomas soportados",
+    "change_case_hotkey_label", "Tecla de acceso rápido (mayúsculas/minúsculas):",
+    "change_case_hotkey_error", "Por favor, especifique una tecla para cambiar mayúsculas/minúsculas.",
+    "change_case_hotkey_register_error", "No se pudo registrar la tecla de mayúsculas/minúsculas: ",
+    "about_change_case_hotkey", "Tecla de acceso rápido (mayúsculas/minúsculas): "
 )
 
 ; Португальские переводы
@@ -275,7 +296,11 @@ Translations["pt"] := Map(
     "category_arabic", "Árabe",
     "category_hebrew", "Hebraico",
     "category_georgian", "Georgiano",
-    "about_supported_langs", "40+ idiomas suportados"
+    "about_supported_langs", "40+ idiomas suportados",
+    "change_case_hotkey_label", "Tecla de atalho (maiúsculas/minúsculas):",
+    "change_case_hotkey_error", "Por favor, especifique uma tecla para conversão de maiúsculas/minúsculas.",
+    "change_case_hotkey_register_error", "Falha ao registrar tecla de maiúsculas/minúsculas: ",
+    "about_change_case_hotkey", "Tecla de atalho (maiúsculas/minúsculas): "
 )
 
 ; Итальянские переводы
@@ -310,7 +335,11 @@ Translations["it"] := Map(
     "category_arabic", "Arabo",
     "category_hebrew", "Ebraico",
     "category_georgian", "Georgiano",
-    "about_supported_langs", "40+ lingue supportate"
+    "about_supported_langs", "40+ lingue supportate",
+    "change_case_hotkey_label", "Tasto rapido (maiuscole/minuscole):",
+    "change_case_hotkey_error", "Per favore specifica un tasto per la conversione maiuscole/minuscole.",
+    "change_case_hotkey_register_error", "Impossibile registrare il tasto per maiuscole/minuscole: ",
+    "about_change_case_hotkey", "Tasto rapido (maiuscole/minuscole): "
 )
 
 ; Украинские переводы
@@ -345,7 +374,11 @@ Translations["uk"] := Map(
     "category_arabic", "Арабська",
     "category_hebrew", "Іврит",
     "category_georgian", "Грузинська",
-    "about_supported_langs", "Підтримується 40+ мов"
+    "about_supported_langs", "Підтримується 40+ мов",
+    "change_case_hotkey_label", "Гаряча клавіша зміни регістру:",
+    "change_case_hotkey_error", "Будь ласка, вкажіть гарячу клавішу для зміни регістру.",
+    "change_case_hotkey_register_error", "Не вдалося зареєструвати гарячу клавішу зміни регістру: ",
+    "about_change_case_hotkey", "Гаряча клавіша зміни регістру: "
 )
 
 ; Польские переводы
@@ -380,7 +413,11 @@ Translations["pl"] := Map(
     "category_arabic", "Arabski",
     "category_hebrew", "Hebrajski",
     "category_georgian", "Gruziński",
-    "about_supported_langs", "40+ obsługiwanych języków"
+    "about_supported_langs", "40+ obsługiwanych języków",
+    "change_case_hotkey_label", "Skrót klawiszowy (wielkość liter):",
+    "change_case_hotkey_error", "Proszę określić skrót do zmiany wielkości liter.",
+    "change_case_hotkey_register_error", "Nie udało się zarejestrować skrótu zmiany wielkości liter: ",
+    "about_change_case_hotkey", "Skrót klawiszowy (wielkość liter): "
 )
 
 ; Нидерландские переводы
@@ -415,7 +452,11 @@ Translations["nl"] := Map(
     "category_arabic", "Arabisch",
     "category_hebrew", "Hebreeuws",
     "category_georgian", "Georgisch",
-    "about_supported_langs", "40+ talen ondersteund"
+    "about_supported_langs", "40+ talen ondersteund",
+    "change_case_hotkey_label", "Sneltoets (hoofdletters):",
+    "change_case_hotkey_error", "Geef een sneltoets op voor het wijzigen van hoofdletters.",
+    "change_case_hotkey_register_error", "Kan sneltoets voor hoofdletters niet registreren: ",
+    "about_change_case_hotkey", "Sneltoets (hoofdletters): "
 )
 
 ; Турецкие переводы
@@ -450,7 +491,11 @@ Translations["tr"] := Map(
     "category_arabic", "Arapça",
     "category_hebrew", "İbranice",
     "category_georgian", "Gürcü",
-    "about_supported_langs", "40+ dil destekleniyor"
+    "about_supported_langs", "40+ dil destekleniyor",
+    "change_case_hotkey_label", "Kısayol tuşu (büyük/küçük harf):",
+    "change_case_hotkey_error", "Lütfen büyük/küçük harf değiştirme için bir kısayol tuşu belirtin.",
+    "change_case_hotkey_register_error", "Büyük/küçük harf kısayol tuşu kaydedilemedi: ",
+    "about_change_case_hotkey", "Kısayol tuşu (büyük/küçük harf): "
 )
 
 ; Китайские переводы
@@ -485,7 +530,11 @@ Translations["zh"] := Map(
     "category_arabic", "阿拉伯语",
     "category_hebrew", "希伯来语",
     "category_georgian", "格鲁吉亚语",
-    "about_supported_langs", "支持40+种语言"
+    "about_supported_langs", "支持40+种语言",
+    "change_case_hotkey_label", "快捷键（大小写）:",
+    "change_case_hotkey_error", "请指定用于大小写转换的快捷键。",
+    "change_case_hotkey_register_error", "无法注册大小写快捷键: ",
+    "about_change_case_hotkey", "快捷键（大小写）: "
 )
 
 ; Японские переводы
@@ -520,7 +569,11 @@ Translations["ja"] := Map(
     "category_arabic", "アラビア語",
     "category_hebrew", "ヘブライ語",
     "category_georgian", "ジョージア語",
-    "about_supported_langs", "40以上の言語をサポート"
+    "about_supported_langs", "40以上の言語をサポート",
+    "change_case_hotkey_label", "ホットキー（大文字/小文字）:",
+    "change_case_hotkey_error", "大文字/小文字の変換用ホットキーを指定してください。",
+    "change_case_hotkey_register_error", "大文字/小文字ホットキーの登録に失敗しました: ",
+    "about_change_case_hotkey", "ホットキー（大文字/小文字）: "
 )
 
 ; Чешские переводы
@@ -555,7 +608,11 @@ Translations["cs"] := Map(
     "category_arabic", "Arabské",
     "category_hebrew", "Hebrejské",
     "category_georgian", "Gruzínské",
-    "about_supported_langs", "40+ podporovaných jazyků"
+    "about_supported_langs", "40+ podporovaných jazyků",
+    "change_case_hotkey_label", "Klávesová zkratka (velikost písmen):",
+    "change_case_hotkey_error", "Zadejte klávesovou zkratku pro změnu velikosti písmen.",
+    "change_case_hotkey_register_error", "Nepodařilo se zaregistrovat zkratku pro velikost písmen: ",
+    "about_change_case_hotkey", "Klávesová zkratka (velikost písmen): "
 )
 
 ; Словацкие переводы
@@ -590,7 +647,11 @@ Translations["sk"] := Map(
     "category_arabic", "Arabské",
     "category_hebrew", "Hebrejské",
     "category_georgian", "Gruzínske",
-    "about_supported_langs", "40+ podporovaných jazykov"
+    "about_supported_langs", "40+ podporovaných jazykov",
+    "change_case_hotkey_label", "Klávesová skratka (veľkosť písmen):",
+    "change_case_hotkey_error", "Zadajte klávesovú skratku pre zmenu veľkosti písmen.",
+    "change_case_hotkey_register_error", "Nepodarilo sa zaregistrovať skratku pre veľkosť písmen: ",
+    "about_change_case_hotkey", "Klávesová skratka (veľkosť písmen): "
 )
 
 ; Словенские переводы
@@ -625,7 +686,11 @@ Translations["sl"] := Map(
     "category_arabic", "Arabščina",
     "category_hebrew", "Hebrejščina",
     "category_georgian", "Gruzinščina",
-    "about_supported_langs", "40+ podprtih jezikov"
+    "about_supported_langs", "40+ podprtih jezikov",
+    "change_case_hotkey_label", "Bližnjica (velikost črk):",
+    "change_case_hotkey_error", "Navedite bližnjico za spremembo velikosti črk.",
+    "change_case_hotkey_register_error", "Bližnjice za velikost črk ni bilo mogoče registrirati: ",
+    "about_change_case_hotkey", "Bližnjica (velikost črk): "
 )
 
 ; Венгерские переводы
@@ -660,7 +725,11 @@ Translations["hu"] := Map(
     "category_arabic", "Arab",
     "category_hebrew", "Héber",
     "category_georgian", "Grúz",
-    "about_supported_langs", "40+ támogatott nyelv"
+    "about_supported_langs", "40+ támogatott nyelv",
+    "change_case_hotkey_label", "Gyorsbillentyű (kis-/nagybetű):",
+    "change_case_hotkey_error", "Adjon meg egy gyorsbillentyűt a kis-/nagybetű váltáshoz.",
+    "change_case_hotkey_register_error", "Nem sikerült regisztrálni a kis-/nagybetű gyorsbillentyűt: ",
+    "about_change_case_hotkey", "Gyorsbillentyű (kis-/nagybetű): "
 )
 
 ; Румынские переводы
@@ -695,7 +764,11 @@ Translations["ro"] := Map(
     "category_arabic", "Arabă",
     "category_hebrew", "Ebraică",
     "category_georgian", "Georgiană",
-    "about_supported_langs", "40+ limbi suportate"
+    "about_supported_langs", "40+ limbi suportate",
+    "change_case_hotkey_label", "Tastă rapidă (majuscule/minuscule):",
+    "change_case_hotkey_error", "Specificați o tastă rapidă pentru conversia majuscule/minuscule.",
+    "change_case_hotkey_register_error", "Nu s-a putut înregistra tasta rapidă pentru majuscule/minuscule: ",
+    "about_change_case_hotkey", "Tastă rapidă (majuscule/minuscule): "
 )
 
 ; Хорватские переводы
@@ -730,7 +803,11 @@ Translations["hr"] := Map(
     "category_arabic", "Arapski",
     "category_hebrew", "Hebrejski",
     "category_georgian", "Gruzijski",
-    "about_supported_langs", "40+ podržanih jezika"
+    "about_supported_langs", "40+ podržanih jezika",
+    "change_case_hotkey_label", "Prečac (velika/mala slova):",
+    "change_case_hotkey_error", "Navedite prečac za promjenu velikih/malih slova.",
+    "change_case_hotkey_register_error", "Nije moguće registrirati prečac za velika/mala slova: ",
+    "about_change_case_hotkey", "Prečac (velika/mala slova): "
 )
 
 ; Финские переводы
@@ -765,7 +842,11 @@ Translations["fi"] := Map(
     "category_arabic", "Arabialainen",
     "category_hebrew", "Heprealainen",
     "category_georgian", "Georgialainen",
-    "about_supported_langs", "40+ tuettua kieltä"
+    "about_supported_langs", "40+ tuettua kieltä",
+    "change_case_hotkey_label", "Pikanäppäin (kirjainkoko):",
+    "change_case_hotkey_error", "Määritä pikanäppäin kirjainkoon vaihtamiseen.",
+    "change_case_hotkey_register_error", "Kirjainkoon pikanäppäintä ei voitu rekisteröidä: ",
+    "about_change_case_hotkey", "Pikanäppäin (kirjainkoko): "
 )
 
 ; Шведские переводы
@@ -800,7 +881,11 @@ Translations["sv"] := Map(
     "category_arabic", "Arabiska",
     "category_hebrew", "Hebreiska",
     "category_georgian", "Georgiska",
-    "about_supported_langs", "40+ språk stöds"
+    "about_supported_langs", "40+ språk stöds",
+    "change_case_hotkey_label", "Snabbtangent (versaler/gemener):",
+    "change_case_hotkey_error", "Ange en snabbtangent för att växla versaler/gemener.",
+    "change_case_hotkey_register_error", "Kunde inte registrera snabbtangenten för versaler/gemener: ",
+    "about_change_case_hotkey", "Snabbtangent (versaler/gemener): "
 )
 
 ; Норвежские переводы
@@ -835,7 +920,11 @@ Translations["no"] := Map(
     "category_arabic", "Arabisk",
     "category_hebrew", "Hebraisk",
     "category_georgian", "Georgisk",
-    "about_supported_langs", "40+ støttede språk"
+    "about_supported_langs", "40+ støttede språk",
+    "change_case_hotkey_label", "Hurtigtast (store/små bokstaver):",
+    "change_case_hotkey_error", "Angi en hurtigtast for å bytte store/små bokstaver.",
+    "change_case_hotkey_register_error", "Kunne ikke registrere hurtigtasten for store/små bokstaver: ",
+    "about_change_case_hotkey", "Hurtigtast (store/små bokstaver): "
 )
 
 ; Датские переводы
@@ -870,7 +959,11 @@ Translations["da"] := Map(
     "category_arabic", "Arabisk",
     "category_hebrew", "Hebraisk",
     "category_georgian", "Georgisk",
-    "about_supported_langs", "40+ understøttede sprog"
+    "about_supported_langs", "40+ understøttede sprog",
+    "change_case_hotkey_label", "Genvejstast (store/små bogstaver):",
+    "change_case_hotkey_error", "Angiv en genvejstast til skift af store/små bogstaver.",
+    "change_case_hotkey_register_error", "Kunne ikke registrere genvejstasten for store/små bogstaver: ",
+    "about_change_case_hotkey", "Genvejstast (store/små bogstaver): "
 )
 
 ; Исландские переводы
@@ -905,7 +998,11 @@ Translations["is"] := Map(
     "category_arabic", "Arabíska",
     "category_hebrew", "Hebreska",
     "category_georgian", "Georgíska",
-    "about_supported_langs", "40+ studd tungumál"
+    "about_supported_langs", "40+ studd tungumál",
+    "change_case_hotkey_label", "Flýtilykill (há-/lágstafir):",
+    "change_case_hotkey_error", "Tilgreindu flýtilykil til að skipta há-/lágstöfum.",
+    "change_case_hotkey_register_error", "Ekki tókst að skrá flýtilykil fyrir há-/lágstafi: ",
+    "about_change_case_hotkey", "Flýtilykill (há-/lágstafir): "
 )
 
 ; Функция получения перевода
@@ -928,6 +1025,43 @@ GetText(key) {
         return Translations["en"][key]
     }
     return key
+}
+
+; ============================================================
+; СМЕНА РЕГИСТРА
+; ============================================================
+
+; Копирует выделенный текст, меняет регистр каждого символа
+; и вставляет результат обратно.
+ChangeCaseAction(*) {
+    savedClip := ClipboardAll()
+    A_Clipboard := ""
+
+    Send("^c")
+    if !ClipWait(1) {
+        A_Clipboard := savedClip
+        return
+    }
+
+    original := A_Clipboard
+    if (original = "") {
+        A_Clipboard := savedClip
+        return
+    }
+
+    ; Инвертируем регистр посимвольно
+    result := ""
+    loop StrLen(original) {
+        ch := SubStr(original, A_Index, 1)
+        upper := StrUpper(ch)
+        result .= (ch == upper) ? StrLower(ch) : upper
+    }
+
+    A_Clipboard := result
+    Send("^v")
+    Sleep(100)
+
+    A_Clipboard := savedClip
 }
 
 ; ============================================================
@@ -2777,9 +2911,12 @@ Init() {
     
     ; Настроить трей
     SetupTray()
-    
-    ; Зарегистрировать хоткей
+
+    ; Зарегистрировать хоткей смены раскладки
     RegisterHotkey(CurrentHotkey)
+
+    ; Зарегистрировать хоткей смены регистра
+    RegisterCaseHotkey(CurrentChangeCaseHotkey)
 }
 
 ; ============================================================
@@ -2787,10 +2924,11 @@ Init() {
 ; ============================================================
 
 LoadSettings() {
-    global CurrentHotkey, CurrentLanguage
-    
+    global CurrentHotkey, CurrentChangeCaseHotkey, CurrentLanguage
+
     if FileExist(SettingsFile) {
         CurrentHotkey := IniRead(SettingsFile, "Hotkey", "Key", "^Home")
+        CurrentChangeCaseHotkey := IniRead(SettingsFile, "Hotkey", "ChangeCaseKey", "^+Home")
         CurrentLanguage := IniRead(SettingsFile, "General", "Language", "en")
     } else {
         ; Создать файл настроек по умолчанию
@@ -2799,9 +2937,10 @@ LoadSettings() {
 }
 
 SaveSettings() {
-    global CurrentHotkey, CurrentLanguage
-    
+    global CurrentHotkey, CurrentChangeCaseHotkey, CurrentLanguage
+
     IniWrite(CurrentHotkey, SettingsFile, "Hotkey", "Key")
+    IniWrite(CurrentChangeCaseHotkey, SettingsFile, "Hotkey", "ChangeCaseKey")
     IniWrite(CurrentLanguage, SettingsFile, "General", "Language")
     IniWrite(IsAutorunEnabled() ? "1" : "0", SettingsFile, "Startup", "AutoRun")
 }
@@ -2883,10 +3022,13 @@ ShowAbout(*) {
     ; Описание
     AboutGui.SetFont("s10 norm")
     AboutGui.Add("Text", "Center w300 y+10", GetText("about_desc"))
-    
-    ; Горячая клавиша
+
+    ; Горячая клавиша смены раскладки
     AboutGui.Add("Text", "Center w300 y+15", GetText("about_hotkey") . FormatHotkey(CurrentHotkey))
-    
+
+    ; Горячая клавиша смены регистра
+    AboutGui.Add("Text", "Center w300 y+15", GetText("about_change_case_hotkey") . FormatHotkey(CurrentChangeCaseHotkey))
+
     ; Инструкция
     AboutGui.Add("Text", "Center w300 y+10", GetText("about_usage"))
     
@@ -2969,12 +3111,17 @@ ShowSettingsGui(*) {
     
     SettingsGui := Gui("+AlwaysOnTop", AppName . " - " . GetText("settings"))
     SettingsGui.SetFont("s10")
-    
-    ; Горячая клавиша
+
+    ; Горячая клавиша смены раскладки
     SettingsGui.Add("Text", , GetText("hotkey_label"))
     hotkeyCtrl := SettingsGui.Add("Hotkey", "vNewHotkey w200", CurrentHotkey)
     SettingsGui.Add("Text", "vCurrentHotkeyLabel", GetText("current_hotkey") . FormatHotkey(CurrentHotkey))
-    
+
+    ; Горячая клавиша смены регистра
+    SettingsGui.Add("Text", "y+10", GetText("change_case_hotkey_label"))
+    caseHotkeyCtrl := SettingsGui.Add("Hotkey", "vNewChangeCaseHotkey w200", CurrentChangeCaseHotkey)
+    SettingsGui.Add("Text", "vCurrentChangeCaseHotkeyLabel", GetText("current_hotkey") . FormatHotkey(CurrentChangeCaseHotkey))
+
     ; Язык интерфейса - динамический список всех доступных языков
     SettingsGui.Add("Text", "y+15", GetText("language_label"))
     
@@ -3023,29 +3170,43 @@ GetAvailableLanguages() {
 }
 
 SaveSettingsGui(*) {
-    global SettingsGui, CurrentHotkey, CurrentLanguage, AvailableLanguages
-    
+    global SettingsGui, CurrentHotkey, CurrentChangeCaseHotkey, CurrentLanguage, AvailableLanguages
+
     ; Получить значения из GUI
     newHotkey := SettingsGui["NewHotkey"].Value
+    newChangeCaseHotkey := SettingsGui["NewChangeCaseHotkey"].Value
     newLanguageIndex := SettingsGui["NewLanguage"].Value
     autorunEnabled := SettingsGui["AutorunEnabled"].Value
     
     ; Преобразовать индекс языка в код используя массив доступных языков
     newLanguage := AvailableLanguages[newLanguageIndex]
-    
-    ; Валидация хоткея
+
+    ; Валидация хоткея раскладки
     if newHotkey = "" {
         MsgBox(GetText("hotkey_error"), AppName, "Icon!")
         return
     }
-    
-    ; Применить новый хоткей
-    if newHotkey != CurrentHotkey {
+
+    ; Валидация хоткея регистра
+    if newChangeCaseHotkey = "" {
+        MsgBox(GetText("change_case_hotkey_error"), AppName, "Icon!")
+        return
+    }
+
+    ; Применить новый хоткей раскладки
+    if (newHotkey != CurrentChangeCaseHotkey) {
         if !ChangeHotkey(newHotkey) {
             return  ; Ошибка уже показана в ChangeHotkey
         }
     }
-    
+
+    ; Применить новый хоткей регистра
+    if (newChangeCaseHotkey != CurrentHotkey) {
+        if !ChangeCaseHotkey(newChangeCaseHotkey) {
+            return  ; Ошибка уже показана в ChangeCaseHotkey
+        }
+    }
+
     ; Применить настройку автозагрузки
     SetAutorun(autorunEnabled)
     
@@ -3145,6 +3306,40 @@ ChangeHotkey(newHotkey) {
     
     ; Обновить текущий хоткей
     CurrentHotkey := newHotkey
+    return true
+}
+
+RegisterCaseHotkey(hk) {
+    try {
+        Hotkey(hk, ChangeCaseAction, "On")
+        return true
+    } catch as e {
+        MsgBox(GetText("change_case_hotkey_register_error") . FormatHotkey(hk) . "`n`n" . e.Message, AppName, "Icon!")
+        return false
+    }
+}
+
+UnregisterChangeCaseHotkey(hk) {
+    try {
+        Hotkey(hk, , "Off")
+        return true
+    } catch {
+        return false
+    }
+}
+
+ChangeCaseHotkey(newHotkey) {
+    global CurrentChangeCaseHotkey
+
+    try {
+        Hotkey(newHotkey, ChangeCaseAction, "On")
+    } catch as e {
+        MsgBox(GetText("change_case_hotkey_register_error") . FormatHotkey(newHotkey) . GetText("hotkey_used_error") . e.Message, AppName, "Icon!")
+        return false
+    }
+
+    UnregisterChangeCaseHotkey(CurrentChangeCaseHotkey)
+    CurrentChangeCaseHotkey := newHotkey
     return true
 }
 
