@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  Universal keyboard layout converter supporting 37 languages • Version 1.1.0
+  Universal keyboard layout (and case) converter supporting 37 languages • Version 1.2.0
 </p>
 
 ---
@@ -18,7 +18,9 @@
 
 - 🌍 **37 keyboard layouts** — Supports Latin, Cyrillic, Greek, Arabic, Hebrew, Georgian scripts
 - 🔄 **Auto-detection** — Automatically detects conversion direction based on text content
-- ⌨️ **Customizable hotkey** — Default: `Ctrl+Home`, fully configurable
+- ⌨️ **Customizable hotkeys** — Default hotkeys (fully configurable):
+  - for layout: `Ctrl+Home`
+  - for case: `Ctrl+Shift+Home`
 - 📋 **Clipboard preservation** — Your clipboard content remains intact after conversion
 - 🚀 **Start with Windows** — Optional autorun at system startup
 - ⚙️ **System tray integration** — Simple settings interface accessible from tray icon
@@ -39,37 +41,38 @@
 
 ## 🎯 Use Case
 
-Ever typed a whole sentence only to realize your keyboard was in the wrong layout?
+Ever typed a whole sentence only to realize your keyboard was in the wrong layout or case?
 
 ```
-Ghbdtn vbh!  →  Привет мир!
-Руддщ цщкдв! →  Hello world!
+Ghbdtn? Akbgth!  →  Привет, Флипер!
+пРИВЕТ МИР!  →  Привет мир!
+
+Руддщб Адшзук! →  Hello, Fliper!
+hELLO WORLD! →  Hello world!
 ```
 
 Fliper fixes this instantly — just select the text and press the hotkey.
 
 ## 📦 Installation
 
-### Option 1: Run the Script (requires AutoHotkey v2)
-
-1. Install [AutoHotkey v2](https://www.autohotkey.com/)
-2. Run `Fliper.ahk`
-
-### Option 2: Use Pre-compiled Executable
+### Option 1: Use Pre-compiled Executable
 
 1. Download `Fliper.exe` from [Releases](../../releases)
 2. Run `Fliper.exe`
 
-### Option 3: Compile from Source
+### Option 2: Run the Script (requires AutoHotkey v2)
 
-```cmd
-"C:\Program Files\AutoHotkey\v2\Compiler\Ahk2Exe.exe" /in Fliper.ahk /out Fliper.exe
-```
+1. Install [AutoHotkey v2](https://www.autohotkey.com/)
+2. Run `Fliper.ahk`
+
+### Option 3: Compile `.exe` from Source (requires AutoHotkey v2)
+1. Install [AutoHotkey v2](https://www.autohotkey.com/)
+2. Run `"C:\Program Files\AutoHotkey\Compiler\Ahk2Exe.exe" /in Fliper.ahk /out Fliper.exe`
 
 ## 🚀 Usage
 
 1. **Select** the text typed in the wrong layout
-2. **Press** the hotkey (default: `Ctrl+Home`)
+2. **Press** the hotkey (layout default: `Ctrl+Home`, case default: `Ctrl+Shift+Home`)
 3. **Done!** — Text is automatically converted and replaced
 
 ## ⚙️ Configuration
@@ -80,10 +83,10 @@ Access settings by:
 
 ### Available Settings
 
-| Setting | Description |
-|---------|-------------|
-| **Hotkey** | Customize the keyboard shortcut for conversion |
-| **Autorun** | Enable/disable automatic startup with Windows |
+| Setting      | Description                                        |
+|--------------|----------------------------------------------------|
+| **Hotkeys**  | Customize the keyboard shortcuts for conversions   |
+| **Autorun**  | Enable/disable automatic startup with Windows      |
 | **Language** | Select interface language (40 languages available) |
 
 Settings are stored in `%AppData%\Fliper\settings.ini`
